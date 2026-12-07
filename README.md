@@ -7,6 +7,7 @@
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?logo=scikitlearn&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![Render](https://img.shields.io/badge/Render-Deployment-46E3B7?logo=render)
+[![Continuous Integration](https://github.com/Jeisita/segmenta-rfm-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/Jeisita/segmenta-rfm-atlas/actions/workflows/ci.yml)
 
 ## Descripción del proyecto
 
