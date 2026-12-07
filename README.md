@@ -1,69 +1,294 @@
 # Segmenta RFM Atlas
 
-Aplicación académica para preparar variables RFM desde Online Retail, entrenar una canalización `StandardScaler` + `KMeans`, clasificar entradas mediante Flask y guardar cada clasificación válida en MongoDB Atlas.
+### Sistema de segmentación de clientes mediante Machine Learning
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Framework-000000?logo=flask)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?logo=scikitlearn&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
+![Render](https://img.shields.io/badge/Render-Deployment-46E3B7?logo=render)
+
+## Descripción del proyecto
+
+Segmenta RFM Atlas es una aplicación web académica que permite segmentar clientes según su comportamiento de compra mediante el análisis RFM y el algoritmo de aprendizaje no supervisado K-Means.
+
+El sistema procesa información histórica de transacciones comerciales, prepara los datos, entrena un modelo de Machine Learning y permite asignar nuevos perfiles de clientes a los segmentos identificados.
+
+Las predicciones válidas se almacenan en MongoDB Atlas.
+
+## Demostración
+
+[Acceder a la aplicación desplegada en Render](https://segmenta-rfm-atlas.onrender.com)
+
+**Nota:** debido al plan gratuito de Render, la aplicación puede tardar un poco en iniciar después de un periodo de inactividad.
+
+## Funcionalidades principales
+
+- Procesamiento y limpieza de datos comerciales.
+- Construcción de perfiles de clientes mediante análisis RFM.
+- Entrenamiento de un modelo de clustering con K-Means.
+- Estandarización de variables mediante StandardScaler.
+- Evaluación del modelo mediante Silhouette e Inertia.
+- Segmentación de clientes mediante un formulario web.
+- Validación de datos y rangos de entrenamiento.
+- Almacenamiento de predicciones en MongoDB Atlas.
+- Gestión de configuraciones mediante variables de entorno.
+- Pruebas automatizadas y despliegue en la nube.
+
+## ¿Qué es el análisis RFM?
+
+RFM permite analizar el comportamiento de compra de los clientes a partir de tres variables:
+
+| Variable | Descripción |
+|---|---|
+| Recency (R) | Días transcurridos desde la última compra. |
+| Frequency (F) | Cantidad de compras realizadas por el cliente. |
+| Monetary (M) | Valor monetario acumulado de las compras. |
+
+Estas variables permiten agrupar clientes con características similares mediante K-Means.
+
+## Resultados del modelo
+
+El modelo fue entrenado utilizando el conjunto de datos Online Retail, disponible en el repositorio UCI Machine Learning.
+
+| Indicador | Resultado |
+|---|---:|
+| Transacciones del dataset original | 541.909 |
+| Perfiles de clientes procesados | 4.339 |
+| Algoritmo | K-Means |
+| Número de segmentos seleccionados | 2 |
+| Coeficiente Silhouette | 0,8959 |
+
+Se evaluaron diferentes cantidades de grupos, desde k = 2 hasta k = 10, seleccionando el modelo con el mayor coeficiente Silhouette.
+
+Este coeficiente evalúa la cohesión y separación de los grupos; no representa un porcentaje de precisión.
+
+## Tecnologías utilizadas
+
+| Categoría | Tecnologías |
+|---|---|
+| Lenguaje | Python |
+| Backend | Flask |
+| Machine Learning | Scikit-learn, K-Means, StandardScaler |
+| Procesamiento de datos | Pandas, NumPy, Openpyxl |
+| Base de datos | MongoDB Atlas, PyMongo |
+| Frontend | HTML, CSS |
+| Entrenamiento | Google Colab, Jupyter Notebook |
+| Serialización del modelo | Joblib |
+| Despliegue | Render, Gunicorn, WSGI |
+| Control de versiones | Git y GitHub |
+| Arquitectura y diseño | POO, UML, modelo C4 |
+| Gestión de especificaciones | OpenSpec |
+| Pruebas | Unittest |
+
+## Arquitectura del sistema
+
+La aplicación utiliza programación orientada a objetos y separación de responsabilidades para organizar la preparación de datos, el entrenamiento, la validación y la persistencia de información.
+
+```mermaid
+flowchart TD
+    A[Usuario] --> B[Formulario web - Flask]
+    B --> C[Validación de datos RFM]
+    C --> D{Datos aceptados}
+    D -->|No| E[Mensaje de validación]
+    D -->|Sí| F[StandardScaler + K-Means]
+    F --> G[Segmento asignado]
+    G --> H[MongoDB Atlas]
+```
+
+## Estructura del proyecto
+
+```text
+segmenta-rfm-atlas/
+├── artifacts/       # Modelo entrenado
+├── data/            # Datos de entrenamiento
+├── docs/            # Documentación técnica
+├── notebooks/       # Notebook de entrenamiento
+├── openspec/        # Especificaciones del proyecto
+├── src/             # Código fuente
+├── tests/           # Pruebas automatizadas
+├── .env.example     # Variables de entorno de ejemplo
+├── .gitignore
+├── Procfile
+├── pyproject.toml   # Dependencias y configuración
+├── README.md
+└── wsgi.py          # Punto de entrada de la aplicación
+```
 
 ## Requisitos
 
 - Python 3.10 o posterior.
-- El archivo Online Retail `Online_Retail.xlsx` (no se distribuye en este repositorio).
-- Para usar la app en producción: un artefacto de modelo entrenado y una instancia MongoDB Atlas con acceso de red configurado.
+- Git.
+- Una instancia de MongoDB Atlas con acceso de red configurado.
+- Artefacto del modelo entrenado, incluido en el repositorio.
+- Dataset Online Retail, únicamente si se desea entrenar nuevamente el modelo.
 
-## Entorno local
+## Instalación local
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/Jeisita/segmenta-rfm-atlas.git
+cd segmenta-rfm-atlas
+```
+
+Crear y activar el entorno virtual en Windows:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+Instalar las dependencias:
+
+```powershell
 python -m pip install -e ".[notebook]"
 ```
 
-Configura las variables de entorno en la sesión o el gestor local de secretos. En Windows, por ejemplo, se puede establecer la ruta de datos para la sesión de PowerShell con `$env:ONLINE_RETAIL_PATH="data/Online_Retail.xlsx"`. `.env.example` es una referencia de nombres sin valores secretos; no se carga automáticamente.
+## Configuración de variables de entorno
 
-## Entrenamiento
+El archivo `.env.example` contiene una referencia de las variables utilizadas por la aplicación. Estas deben configurarse en el entorno de ejecución, ya que el archivo no se carga automáticamente.
 
-El notebook carga el [Online Retail de UCI, dataset 352](https://archive.ics.uci.edu/dataset/352/online-retail) (541.909 transacciones). En Colab intenta descargar el archivo oficial automáticamente; si no puede, abre una carga manual para `Online Retail.xlsx`. En local, coloca ese workbook en `data/Online Retail.xlsx` o define `ONLINE_RETAIL_PATH`. En ambos casos se rechaza cualquier workbook que no tenga exactamente 541.909 filas y las columnas esperadas. El artefacto registra el origen UCI y el SHA-256 del archivo.
+| Variable | Descripción |
+|---|---|
+| MODEL_PATH | Ruta del modelo entrenado. |
+| OUT_OF_RANGE_POLICY | Política de validación: reject o warn. |
+| MONGO_URI | URI privada de conexión a MongoDB Atlas. |
+| MONGO_DATABASE | Base de datos de destino. Por defecto, segmenta_rfm. |
+| MONGO_COLLECTION | Colección de destino. Por defecto, predicciones. |
+| FLASK_SECRET_KEY | Clave secreta de Flask. |
+| ONLINE_RETAIL_PATH | Ruta del dataset para entrenamiento. |
 
-Abre `notebooks/train_rfm_kmeans.ipynb` en un frontend Jupyter ya instalado o un IDE compatible y ejecuta las celdas en orden. Para instalar JupyterLab desde este proyecto, usa `python -m pip install -e ".[notebook,notebook-ui]"`. El código orientado a objetos evalúa k de 2 a 10 (acotado por la cantidad de clientes) mediante inertia y silhouette; elige la silhouette máxima, con desempate por el menor k. Los resultados se calculan solo al ejecutar sobre el UCI real. El artefacto `artifacts/rfm_kmeans.joblib` contiene `StandardScaler`, K-Means, rangos, parámetros, métricas de selección y metadatos por segmento (etiqueta, número de clientes y centroide RFM). El guardado final y la app rechazan artefactos sin metadatos UCI válidos. El dataset está excluido de Git. El artefacto entrenado `artifacts/rfm_kmeans.joblib` está incluido en el repositorio.
-## Ejecutar la aplicación local
-
-Configura estas variables en el entorno antes de iniciar:
-
-| Variable | Uso | Requerida |
-|---|---|---|
-| `MODEL_PATH` | Artefacto generado por el notebook | Sí |
-| `OUT_OF_RANGE_POLICY` | `reject` (predeterminado) o `warn` | No |
-| `MONGO_URI` | URI privada de MongoDB Atlas | Sí |
-| `MONGO_DATABASE` | Base destino | No, predeterminado `segmenta_rfm` |
-| `MONGO_COLLECTION` | Colección destino | No, predeterminado `predicciones` |
-| `FLASK_SECRET_KEY` | Secreto de Flask | Sí al iniciar el despliegue |
-
-Ejemplo de sesión PowerShell (usa valores propios; no los guardes en archivos versionados):
+Ejemplo de configuración en PowerShell:
 
 ```powershell
 $env:MODEL_PATH="artifacts/rfm_kmeans.joblib"
 $env:OUT_OF_RANGE_POLICY="reject"
 $env:MONGO_URI="<configurar-en-el-entorno-privado>"
 $env:FLASK_SECRET_KEY="<configurar-en-el-entorno-privado>"
+```
+
+Las credenciales deben configurarse de manera privada y nunca incluirse en el código fuente ni publicarse en GitHub.
+
+## Ejecutar la aplicación
+
+```powershell
 flask --app wsgi:app run
 ```
 
-La app carga el artefacto al iniciar. No reentrena. Cada envío aceptado predice un segmento y hace exactamente una llamada `insert_one` con recencia, frecuencia, gasto y segmento. El adaptador Atlas no expone lectura, edición ni eliminación. Para valores fuera del rango de entrenamiento, `reject` impide predicción y persistencia; `warn` muestra un aviso y permite continuar.
+Acceder desde el navegador a:
 
-## Pruebas
+http://127.0.0.1:5000
+
+La aplicación carga el modelo previamente entrenado al iniciar, por lo que no es necesario volver a entrenarlo para realizar predicciones.
+
+## Entrenamiento del modelo
+
+El conjunto de datos utilizado corresponde a Online Retail de UCI.
+
+[Consultar y descargar el dataset original](https://archive.ics.uci.edu/dataset/352/online-retail)
+
+El archivo no se distribuye en este repositorio.
+
+Para realizar nuevamente el entrenamiento:
+
+1. Descargar el dataset original.
+2. Guardarlo en la carpeta `data/` como `Online_Retail.xlsx`.
+3. Configurar su ubicación:
+
+```powershell
+$env:ONLINE_RETAIL_PATH="data/Online_Retail.xlsx"
+```
+
+4. Abrir el notebook:
+
+   `notebooks/train_rfm_kmeans.ipynb`
+
+5. Ejecutar las celdas en orden.
+
+También puede ejecutarse mediante Google Colab, donde el notebook intenta descargar el dataset oficial y permite cargarlo manualmente si es necesario.
+
+Para instalar JupyterLab:
+
+```powershell
+python -m pip install -e ".[notebook,notebook-ui]"
+```
+
+El sistema valida las columnas y las 541.909 filas del dataset original, registra su procedencia y su huella SHA-256.
+
+El modelo generado se almacena en:
+
+`artifacts/rfm_kmeans.joblib`
+
+El artefacto contiene el escalador, el modelo K-Means, los rangos de entrenamiento y los metadatos correspondientes.
+
+## Persistencia y seguridad
+
+Cada predicción aceptada genera una inserción en MongoDB Atlas con los siguientes campos:
+
+- Recencia.
+- Frecuencia.
+- Valor monetario.
+- Segmento asignado.
+
+El adaptador de MongoDB únicamente expone la operación de inserción. No ofrece operaciones de lectura, actualización o eliminación.
+
+La aplicación utiliza variables de entorno para proteger las credenciales de conexión.
+
+Los valores fuera de los rangos de entrenamiento se gestionan mediante dos políticas:
+
+- `reject`: rechaza la predicción y evita su almacenamiento.
+- `warn`: muestra una advertencia y permite continuar.
+
+## Pruebas automatizadas
+
+El proyecto incluye pruebas relacionadas con:
+
+- Configuración.
+- Validación del dataset.
+- Preparación y entrenamiento del modelo.
+- Notebook de entrenamiento.
+- Validación de entradas y funcionamiento de la aplicación web.
+
+Ejecutar las pruebas:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-Las pruebas usan modelos y colecciones de prueba; no requieren credenciales ni conexión Atlas.
+Las pruebas utilizan modelos y colecciones de prueba, por lo que no requieren credenciales reales de MongoDB Atlas.
 
-## Despliegue WSGI
+## Despliegue
 
-El repositorio incluye `wsgi.py` y un `Procfile` que ejecuta Gunicorn enlazado al puerto `PORT` del proveedor. 
+La aplicación se encuentra desplegada en Render utilizando Gunicorn como servidor WSGI.
 
-El proyecto está desplegado en Render: [Abrir la aplicación](https://segmenta-rfm-atlas.onrender.com). Render inicia el servicio cuando recibe una solicitud, aunque, en el plan gratuito, puede tardar un poco si estaba inactivo.
+El despliegue utiliza los archivos `Procfile` y `wsgi.py`, además del modelo previamente entrenado.
 
-`artifacts/rfm_kmeans.joblib` es el modelo entrenado que carga la aplicación; no necesita reentrenarlo para usarla. Las credenciales de MongoDB Atlas y `FLASK_SECRET_KEY` se configuran como variables privadas en Render y no se guardan en el repositorio.
+Las credenciales y claves secretas se configuran mediante variables de entorno privadas en la plataforma.
+
+## Limitaciones del modelo
+
+- El entrenamiento utiliza transacciones históricas de un comercio del Reino Unido.
+- Los valores monetarios deben expresarse en libras esterlinas (GBP).
+- Los identificadores de los segmentos son etiquetas arbitrarias.
+- Los grupos presentan una distribución desigual de clientes.
+- Los resultados no garantizan el mismo comportamiento para otros comercios o conjuntos de datos.
+- El modelo identifica similitudes entre perfiles; no predice con certeza comportamientos futuros.
 
 ## Documentación técnica
 
-Consulta [docs/technical-design.md](docs/technical-design.md) y los diagramas fuente en `docs/architecture/`.
+- [Diseño técnico](docs/technical-design.md)
+- [Diagramas de arquitectura](docs/architecture/)
+- [Notebook de entrenamiento](notebooks/train_rfm_kmeans.ipynb)
+
+## Autores
+
+Proyecto académico desarrollado en equipo por:
+
+- Ángela Jei Ramírez Loaiza.
+- Sebastián Salcedo.
+- Ivan Guerra.
+
+---
+
+Proyecto de Ingeniería de Software orientado a la integración de desarrollo web, Machine Learning y bases de datos en la nube.
