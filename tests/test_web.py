@@ -145,7 +145,7 @@ class FlaskViewTests(unittest.TestCase):
             "/", data={"recency": "5", "frequency": "2", "monetary": "25"}
         )
         self.assertEqual(response.status_code, 503)
-        self.assertIn(b"No se pudo guardar la predicciÃ³n", response.data)
+        self.assertIn("No se pudo guardar la predicción", response.get_data(as_text=True))
         self.assertNotIn(b"Cliente asignado", response.data)
 
 
