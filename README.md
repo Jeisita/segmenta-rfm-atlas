@@ -22,6 +22,26 @@ Las predicciones válidas se almacenan en MongoDB Atlas.
 
 **Nota:** debido al plan gratuito de Render, la aplicación puede tardar un poco en iniciar después de un periodo de inactividad.
 
+## Capturas de pantalla
+
+### Interfaz principal
+
+Formulario web para el ingreso de las variables RFM del cliente.
+
+![Interfaz principal](docs/screenshots/interfaz-principal.png)
+
+### Resultado de segmentación
+
+Asignación de un cliente al segmento correspondiente mediante el algoritmo K-Means.
+
+![Resultado de segmentación](docs/screenshots/resultado-segmentacion.png)
+
+### Persistencia en MongoDB Atlas
+
+Evidencia del almacenamiento de las predicciones generadas por la aplicación en la base de datos NoSQL.
+
+![Persistencia en MongoDB Atlas](docs/screenshots/persistencia-mongodb.png)
+
 ## Funcionalidades principales
 
 - Procesamiento y limpieza de datos comerciales.
