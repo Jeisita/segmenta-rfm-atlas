@@ -1,17 +1,41 @@
+# Archivos generados por Python
 __pycache__/
 *.py[cod]
 *.egg-info/
+
+# Entornos virtuales
 .venv/
 venv/
+
+# Variables de entorno y credenciales
 .env
 .env.*
 !.env.example
+
+# Jupyter Notebook
 .ipynb_checkpoints/
+
+# Modelos y datos de entrenamiento
 artifacts/*.joblib
 data/*
 !data/.gitkeep
+
+# Pruebas y cobertura
 .coverage
 htmlcov/
 .pytest_cache/
 
+# Archivos de empaquetado
+build/
+dist/
+
+# Editores de código
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Herramientas de agentes
 .agents/
